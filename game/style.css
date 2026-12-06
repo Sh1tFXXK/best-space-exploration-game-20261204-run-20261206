@@ -1,0 +1,78 @@
+/* style.css — the Driftlight interface: deep-space HUD, discovery log,
+   toasts and overlays. The canvas draws the world; this file dresses it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #02040a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #dfe9f2;
+}
+#stage {
+  position: relative; width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #0a1428 0%, #02040a 70%);
+}
+#game { display: block; box-shadow: 0 0 60px rgba(40, 90, 160, 0.35); }
+
+#hud {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(1280px, 100%);
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(4, 10, 24, 0.92), rgba(4, 10, 24, 0.55) 80%, transparent);
+  pointer-events: none;
+}
+.hud-title { font-weight: 800; letter-spacing: 0.18em; font-size: 17px; color: #7fd4ff; white-space: nowrap; }
+.hud-title span { color: #8fa8bf; font-weight: 600; font-size: 11px; letter-spacing: 0.12em; }
+.hud-stats { display: flex; gap: 16px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.stat { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.stat label { color: #8fa8bf; font-weight: 700; letter-spacing: 0.1em; font-size: 11px; }
+.stat strong { font-size: 15px; color: #fff; }
+.bar {
+  width: 90px; height: 10px; border: 1px solid rgba(140, 190, 230, 0.5);
+  border-radius: 5px; overflow: hidden; background: rgba(10, 20, 40, 0.8);
+}
+.bar-fill { height: 100%; width: 100%; background: #7fd4ff; transition: width 0.2s; }
+#hull-bar { background: #7dffa8; }
+.bar-fill.low { background: #ff5a3c !important; }
+
+#log-panel {
+  position: absolute; left: 12px; bottom: 12px; width: 300px; max-height: 46vh;
+  background: rgba(4, 10, 24, 0.82); border: 1px solid rgba(127, 212, 255, 0.35);
+  border-radius: 10px; padding: 10px 12px; overflow: hidden;
+}
+#log-panel h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.2em; color: #7fd4ff; }
+#log-list { list-style: none; margin: 0; padding: 0; max-height: 30vh; overflow-y: auto; font-size: 12px; line-height: 1.45; }
+#log-list li { border-top: 1px solid rgba(127, 212, 255, 0.18); padding: 6px 0; }
+#log-list strong { color: #ffd166; }
+#log-list span { color: #c8d8e8; }
+.log-hint { margin: 8px 0 0; font-size: 11px; color: #8fa8bf; line-height: 1.5; }
+
+#toast {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(4, 14, 30, 0.92); border: 1px solid #ffd166; color: #ffe9b0;
+  padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; max-width: 80vw; text-align: center;
+}
+#toast.show { opacity: 1; }
+
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(2, 6, 16, 0.55); padding: 24px;
+}
+.overlay[hidden] { display: none; }
+.overlay h1 {
+  margin: 0; font-size: 64px; letter-spacing: 0.22em; color: #fff;
+  text-shadow: 0 0 30px rgba(127, 212, 255, 0.8), 0 0 80px rgba(127, 212, 255, 0.4);
+}
+.overlay.win h1 { color: #7dffa8; text-shadow: 0 0 30px rgba(125, 255, 168, 0.7); }
+.overlay.lose h1 { color: #ff7a5c; text-shadow: 0 0 30px rgba(255, 90, 60, 0.7); }
+/* End screens sit over Beacon Base, whose own labels used to show
+   through the translucent overlay and collide with the result text. */
+.overlay.win, .overlay.lose { background: rgba(2, 6, 16, 0.82); }
+.overlay p { max-width: 560px; font-size: 16px; line-height: 1.6; color: #dfe9f2; }
+#overlay-hint { font-size: 13px; color: #8fa8bf; letter-spacing: 0.05em; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
